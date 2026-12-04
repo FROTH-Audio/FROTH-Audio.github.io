@@ -173,6 +173,53 @@
         font-size: 0.82rem;
       }
 
+      .footer-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .support {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .support-label {
+        color: var(--lime);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .support-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 38px;
+        padding: 0 12px;
+        border: 1px solid rgba(90, 183, 217, 0.28);
+        border-radius: 5px;
+        background: rgba(16, 23, 53, 0.72);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.75rem;
+        font-weight: 750;
+        letter-spacing: 0.04em;
+        transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+      }
+
+      .support-link:hover,
+      .support-link:focus-visible {
+        border-color: var(--yellow);
+        background: rgba(204, 255, 50, 0.08);
+        color: var(--yellow);
+      }
+
+      .support-link:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+
       @media (max-width: 820px) {
         nav { height: 72px; }
         .brand span { display: none; }
@@ -182,6 +229,13 @@
         .actions { justify-content: center; }
         .card { grid-template-columns: 1fr; }
         .formats { justify-content: flex-start; }
+        .footer-content { align-items: flex-start; flex-direction: column; gap: 18px; }
+      }
+
+      @media (max-width: 480px) {
+        .shell { width: min(100% - 28px, 1120px); }
+        .support { gap: 8px; }
+        .support-label { flex-basis: 100%; }
       }
     </style>
   </head>
@@ -192,7 +246,6 @@
           <strong>FROTH</strong>
           <span>AUDIO</span>
         </a>
-        <a class="nav-link" href="https://ko-fi.com/F6A42BALAS"><img src="https://ko-fi.com/img/githubbutton_sm.svg", alt="Ko-Fi"></a><br>
         <a class="nav-link" href="https://github.com/FROTH-Audio">GitHub</a>
       </nav>
 
@@ -240,8 +293,14 @@
     </header>
 
     <footer>
-      <div class="shell">FROTH-Audio · Independent tools for imaginative sound</div>
-      <a href="https://www.buymeacoffee.com/tfroehlich82" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-red.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+      <div class="shell footer-content">
+        <div>FROTH-Audio · Independent tools for imaginative sound</div>
+        <div class="support" aria-label="Support FROTH-Audio">
+          <span class="support-label">Support the project</span>
+          <a class="support-link" href="https://ko-fi.com/F6A42BALAS" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+          <a class="support-link" href="https://www.buymeacoffee.com/tfroehlich82" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
+        </div>
+      </div>
     </footer>
   </body>
 </html>
